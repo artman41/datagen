@@ -1,0 +1,14 @@
+Type {
+    [Key]
+    id: integer
+    name: string
+}
+Data {
+    [Key]
+    id: integer
+    [Reference(Type.id)]
+    typeId: integer
+    description: string
+    value: float
+    isEnabled: boolean
+}

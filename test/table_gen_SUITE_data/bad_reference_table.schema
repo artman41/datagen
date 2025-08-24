@@ -1,0 +1,4 @@
+Table {
+    [Reference(BadTable.id)]
+    id: integer
+}

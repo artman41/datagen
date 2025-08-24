@@ -1,0 +1,7 @@
+Table1 {
+    id: integer
+}
+Table2 {
+    [Reference(Table1.badMember)]
+    id: integer
+}

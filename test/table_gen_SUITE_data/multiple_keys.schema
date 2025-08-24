@@ -1,0 +1,6 @@
+Table {
+    [Key]
+    id: integer
+    [Key]
+    id2: integer
+}
