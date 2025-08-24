@@ -1,0 +1,5 @@
+ebin/
+test/*.beam
+src/datagen_schema_lexer.erl
+src/datagen_schema_parser.erl
+*.d
