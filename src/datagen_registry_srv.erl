@@ -51,8 +51,8 @@ fetch(TableName) when is_atom(TableName) ->
             {ok, DataSchema}
     end.
 
-create(DataSchema) when is_record(DataSchema, datagen_schema) ->
-    case exists(DataSchema#datagen_schema.name) of
+create(DataSchema) when is_record(DataSchema, datagen_schema_table) ->
+    case exists(DataSchema#datagen_schema_table.name) of
         true ->
             {error, already_exists};
         false ->
@@ -67,12 +67,12 @@ init([]) ->
 
 handle_call({create, DataSchema}, _From, State) ->
     Ret = 
-        case exists(DataSchema#datagen_schema.name) of
+        case exists(DataSchema#datagen_schema_table.name) of
             false ->
                 case datagen_table_sup:start_table(DataSchema) of
                     {ok, Pid} ->
                         monitor(process, Pid),
-                        ets:insert(?TAB, {DataSchema#datagen_schema.name, Pid});
+                        ets:insert(?TAB, {DataSchema#datagen_schema_table.name, Pid});
                     Err = {error, _} ->
                         Err
                 end;

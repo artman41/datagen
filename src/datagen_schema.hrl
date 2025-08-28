@@ -7,7 +7,7 @@
     attributes :: list(datagen_schema:attribute())
 }).
 
--record(datagen_schema, {
+-record(datagen_schema_table, {
     name :: datagen_schema:table_name(),
     fields :: list(datagen_schema:field())
 }).

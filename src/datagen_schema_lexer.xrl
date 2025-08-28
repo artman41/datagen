@@ -1,7 +1,7 @@
 Definitions.
 
 TYPE = (integer|string|float|boolean)
-ATTRIBUTE = (Key|Reference)
+ATTRIBUTE = (Key|Reference|AutoIncrement)
 IDENTIFIER = [A-Z][a-zA-Z0-9_]*
 MEMBER = [a-z][a-zA-Z0-9_]*
 WHITESPACE = [\s\t\r\n]+

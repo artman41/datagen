@@ -1,3 +1,5 @@
+.erlang.mk
+deps/
 ebin/
 test/*.beam
 src/datagen_schema_lexer.erl

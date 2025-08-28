@@ -20,7 +20,7 @@ child_spec() ->
 start_link() ->
     supervisor:start_link({local, ?MODULE}, ?MODULE, []).
 
-start_table(#datagen_schema{name = TableName, fields = Fields}) ->
+start_table(#datagen_schema_table{name = TableName, fields = Fields}) ->
     supervisor:start_child(?MODULE, datagen_table_srv:child_spec(TableName, Fields)).
 
 stop_table(TableName) when is_atom(TableName) ->
